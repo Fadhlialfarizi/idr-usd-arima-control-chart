@@ -9,7 +9,7 @@
 
 This repository implements and extends the statistical modeling pipeline from *"Deteksi Sinyal Out-of-Control pada Peramalan Nilai Tukar Melalui Pendekatan ARIMA-Control Chart"* (Seminar Nasional Statistika XIV, 2026 — Department of Statistics, Universitas Padjadjaran). Read the full 18-page manuscript in [`paper/Makalah_ARIMA_Control_Chart_SNS_XIV_2026.pdf`](./paper/Makalah_ARIMA_Control_Chart_SNS_XIV_2026.pdf).
 
-> **Related Project:** This repository focuses strictly on reproducing and extending the SNS XIV 2026 IDR/USD ARIMA–Control Chart paper. For the separate multi-model live forecasting observatory (`ARIMA`, `GARCH-t`, `GJR-GARCH-t`, `ETS`, `Theta`, `KFAS`) covering 150 world currencies, see [`world-currency-monitor`](https://github.com/Muhamad-Fadhli-Alfarizi/world-currency-monitor).
+> **Related Project:** This repository focuses strictly on reproducing and extending the SNS XIV 2026 IDR/USD ARIMA–Control Chart paper. For the separate multi-model live forecasting observatory (`ARIMA`, `GARCH-t`, `GJR-GARCH-t`, `ETS`, `Theta`, `KFAS`) covering 150 world currencies, see [`world-currency-monitor`](https://github.com/Fadhlialfarizi/world-currency-monitor).
 
 Rather than treating exchange-rate forecasting and statistical process control (SPC) in isolation, this project integrates **Box–Jenkins ARIMA forecasting** with an **Individual Control Chart (I-Chart) on white-noise residuals** (Alwan & Roberts, 1988; Montgomery & Mastrangelo, 1991) to build a statistically valid anomaly detection system for daily IDR/USD movements.
 
@@ -187,7 +187,7 @@ idr-usd-arima-control-chart/
    ```
 2. Clone the repository and run the full pipeline from the repository root:
    ```bash
-   git clone https://github.com/Muhamad-Fadhli-Alfarizi/idr-usd-arima-control-chart.git
+   git clone https://github.com/Fadhlialfarizi/idr-usd-arima-control-chart.git
    cd idr-usd-arima-control-chart
    Rscript R/01_arima_control_chart.R
    ```
@@ -204,4 +204,4 @@ idr-usd-arima-control-chart/
 ## Author
 
 **Muhamad Fadhli Alfarizi** — Statistics Undergraduate, Universitas Padjadjaran
-[Portfolio](https://muhamad-fadhli-alfarizi.github.io) · [GitHub](https://github.com/Muhamad-Fadhli-Alfarizi) · [LinkedIn](https://www.linkedin.com/in/fadhlialfarizi)
+[Portfolio](https://fadhlialfarizi.github.io) · [GitHub](https://github.com/Fadhlialfarizi) · [LinkedIn](https://www.linkedin.com/in/fadhlialfarizi)
