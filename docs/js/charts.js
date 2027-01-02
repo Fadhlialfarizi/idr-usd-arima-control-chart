@@ -20,8 +20,8 @@ import {
   fmtIDR,
   fmtNum,
   fmtSigned
-} from './paper-data.js?v=2.2';
-import { t } from './i18n.js?v=2.2';
+} from './paper-data.js?v=2.5';
+import { t } from './i18n.js?v=2.5';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const MONO = "'JetBrains Mono', ui-monospace, Menlo, monospace";
@@ -570,7 +570,7 @@ export function renderForecastChart(container, { zoom = 'full', show80 = true, s
   svg.appendChild(el('circle', { cx: endX, cy: yMap(endFc.point), r: 4.0, fill: C_BLUE, stroke: '#07080a', 'stroke-width': 1.4 }));
 
   svg.appendChild(el('text', {
-    x: endX + 10, y: yMap(endFc.point) + 3.5, fill: C_BLUE, 'font-size': 10, 'font-family': MONO, 'font-weight': 600
+    x: endX + 12, y: yMap(endFc.point) + 3.5, fill: C_BLUE, 'font-size': 10, 'font-family': MONO, 'font-weight': 600
   }, `H+30 ${fmtNum(endFc.point, 0, lang)}`));
 
   if (show95) {

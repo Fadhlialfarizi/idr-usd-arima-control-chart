@@ -2,12 +2,15 @@
 
 **An Integrated ARIMA–Control Chart (SPC) Early-Warning Framework**
 
+[![Live Dashboard](https://img.shields.io/badge/Live%20Dashboard-ARIMA--Control%20Chart-0EA5C6?style=flat-square&logo=githubpages&logoColor=F4FBFF)](https://fadhlialfarizi.github.io/idr-usd-arima-control-chart/)
 [![R](https://img.shields.io/badge/R-4.5%2B-14534B?style=flat-square&logo=r&logoColor=white)](https://www.r-project.org/)
 [![Conference](https://img.shields.io/badge/Seminar%20Nasional%20Statistika%20XIV-2026-C2742A?style=flat-square)](http://prosiding.statistics.unpad.ac.id)
 [![Paper PDF](https://img.shields.io/badge/Full%20Paper-PDF%20(18p)-14534B?style=flat-square)](./paper/Makalah_ARIMA_Control_Chart_SNS_XIV_2026.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3B9C8D?style=flat-square)](./LICENSE)
 
 This repository implements and extends the statistical modeling pipeline from *"Deteksi Sinyal Out-of-Control pada Peramalan Nilai Tukar Melalui Pendekatan ARIMA-Control Chart"* (Seminar Nasional Statistika XIV, 2026 — Department of Statistics, Universitas Padjadjaran). Read the full 18-page manuscript in [`paper/Makalah_ARIMA_Control_Chart_SNS_XIV_2026.pdf`](./paper/Makalah_ARIMA_Control_Chart_SNS_XIV_2026.pdf).
+
+> **Live Interactive Dashboard:** [fadhlialfarizi.github.io/idr-usd-arima-control-chart](https://fadhlialfarizi.github.io/idr-usd-arima-control-chart/)
 
 > **Related Project:** This repository focuses strictly on reproducing and extending the SNS XIV 2026 IDR/USD ARIMA–Control Chart paper. For the separate multi-model live forecasting observatory (`ARIMA`, `GARCH-t`, `GJR-GARCH-t`, `ETS`, `Theta`, `KFAS`) covering 150 world currencies, see [`world-currency-monitor`](https://github.com/Fadhlialfarizi/world-currency-monitor).
 

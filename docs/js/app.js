@@ -26,7 +26,7 @@ import {
   fmtSigned,
   getOocSignals,
   twoSidedTailPct
-} from './paper-data.js?v=2.2';
+} from './paper-data.js?v=2.5';
 import {
   renderCorrelogramChart,
   renderDistributionStrip,
@@ -35,8 +35,8 @@ import {
   renderQQPlot,
   renderResidualIChart,
   renderStationarityChart
-} from './charts.js?v=2.2';
-import { applyStaticTranslations, getSavedLanguage, setSavedLanguage, t } from './i18n.js?v=2.2';
+} from './charts.js?v=2.5';
+import { applyStaticTranslations, getSavedLanguage, setSavedLanguage, t } from './i18n.js?v=2.5';
 
 const VIEWS = ['spc', 'forecast', 'diagnostics', 'paper'];
 const K_PRESETS = [1.5, 2.0, 3.0];
@@ -54,6 +54,8 @@ const state = {
   selectedH: 30,
   statMode: 'level',
   corrMode: 'acf',
+  diagTab: 'model',
+  paperRightTab: 'refs',
   refQuery: ''
 };
 
@@ -463,8 +465,21 @@ function renderViewForecast() {
 /* ============================================================================
    VIEW 3: BOX–JENKINS & DIAGNOSTICS (OPEN EDITORIAL)
    ============================================================================ */
+function syncDiagTab() {
+  const { diagTab } = state;
+  $$('[data-diag-tab]').forEach((btn) => {
+    const active = btn.dataset.diagTab === diagTab;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  $('#diag-pane-model')?.classList.toggle('is-active', diagTab === 'model');
+  $('#diag-pane-residual')?.classList.toggle('is-active', diagTab === 'residual');
+}
+
 function renderViewDiagnostics() {
   const { lang, statMode, corrMode } = state;
+
+  syncDiagTab();
 
   $$('[data-stat-mode]').forEach((btn) => {
     const active = btn.dataset.statMode === statMode;
@@ -477,27 +492,21 @@ function renderViewDiagnostics() {
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
 
-  $('#diag-stats-strip').innerHTML = `
-    <div class="stat-box"><span>${esc(t('statBoxCox', lang))}</span><strong class="mono">λ = ${esc(fmtNum(STATIONARITY.boxCox.lambda, 2, lang))}</strong><small>${esc(t('statBoxCoxSub', lang))}</small></div>
-    <div class="stat-box"><span>${esc(t('statAdfLvl', lang))}</span><strong class="mono crit">DF ${esc(fmtNum(STATIONARITY.adfLevel.statistic, 4, lang))}</strong><small>${esc(t('statAdfLvlSub', lang))}</small></div>
-    <div class="stat-box"><span>${esc(t('statAdfD1', lang))}</span><strong class="mono safe">DF ${esc(fmtNum(STATIONARITY.adfDiff1.statistic, 4, lang))}</strong><small>${esc(t('statAdfD1Sub', lang))}</small></div>
-    <div class="stat-box"><span>${esc(t('statAic', lang))}</span><strong class="mono blue">${esc(fmtNum(MODEL_SUMMARY.aic, 2, lang))}</strong><small>${esc(t('statAicSub', lang))}</small></div>
-  `;
-
   renderStationarityChart($('#chart-stationarity'), { mode: statMode, lang, onHover: showTooltip, onLeave: hideTooltip });
   renderCorrelogramChart($('#chart-correlogram'), { mode: corrMode, lang, onHover: showTooltip, onLeave: hideTooltip });
 
-  $('#fit-table-panel').innerHTML = `
-    <table>
-      <thead><tr><th>${esc(t('fitCrit', lang))}</th><th class="num">${esc(t('fitVal', lang))}</th></tr></thead>
-      <tbody>
-        <tr><td class="mono">AIC</td><td class="num">${esc(fmtNum(MODEL_SUMMARY.aic, 2, lang))}</td></tr>
-        <tr><td class="mono">BIC</td><td class="num">${esc(fmtNum(MODEL_SUMMARY.bic, 2, lang))}</td></tr>
-        <tr><td class="mono">RMSE</td><td class="num">${esc(fmtNum(MODEL_SUMMARY.rmse, 4, lang))}</td></tr>
-        <tr><td class="mono">MAE</td><td class="num">${esc(fmtNum(MODEL_SUMMARY.mae, 4, lang))}</td></tr>
-        <tr><td class="mono">MAPE (%)</td><td class="num" style="color:var(--safe-bright);font-weight:600;">${esc(fmtNum(MODEL_SUMMARY.mape, 4, lang))}%</td></tr>
-      </tbody>
-    </table>
+  $('#fit-strip-inline').innerHTML = `
+    <span>AIC <strong>${esc(fmtNum(MODEL_SUMMARY.aic, 2, lang))}</strong></span>
+    <span>BIC <strong>${esc(fmtNum(MODEL_SUMMARY.bic, 2, lang))}</strong></span>
+    <span>RMSE <strong>${esc(fmtNum(MODEL_SUMMARY.rmse, 4, lang))}</strong></span>
+    <span>MAE <strong>${esc(fmtNum(MODEL_SUMMARY.mae, 4, lang))}</strong></span>
+    <span>MAPE <strong style="color:var(--safe-bright);">${esc(fmtNum(MODEL_SUMMARY.mape, 4, lang))}%</strong></span>
+  `;
+
+  $('#stat-summary-inline').innerHTML = `
+    <div class="ssi-item"><span>${esc(t('statBoxCox', lang))}</span><strong>λ = ${esc(fmtNum(STATIONARITY.boxCox.lambda, 2, lang))}</strong><small>${esc(t('statBoxCoxSub', lang))}</small></div>
+    <div class="ssi-item"><span>${esc(t('statAdfLvl', lang))}</span><strong class="crit">DF ${esc(fmtNum(STATIONARITY.adfLevel.statistic, 4, lang))}</strong><small>${esc(t('statAdfLvlSub', lang))}</small></div>
+    <div class="ssi-item"><span>${esc(t('statAdfD1', lang))}</span><strong class="safe">DF ${esc(fmtNum(STATIONARITY.adfDiff1.statistic, 4, lang))}</strong><small>${esc(t('statAdfD1Sub', lang))}</small></div>
   `;
 
   $('#param-table-panel').innerHTML = `
@@ -621,7 +630,21 @@ function renderViewPaper() {
     </div>
   `).join('');
 
+  syncPaperRightTab();
   renderReferences();
+}
+
+function syncPaperRightTab() {
+  const { paperRightTab } = state;
+  $$('[data-paper-tab]').forEach((btn) => {
+    const active = btn.dataset.paperTab === paperRightTab;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+  $('#paper-tab-refs')?.classList.toggle('is-active', paperRightTab === 'refs');
+  $('#paper-tab-transparency')?.classList.toggle('is-active', paperRightTab === 'transparency');
+  const refCount = $('#ref-count');
+  if (refCount) refCount.style.visibility = paperRightTab === 'refs' ? 'visible' : 'hidden';
 }
 
 function renderReferences() {
@@ -741,7 +764,13 @@ function bindEvents() {
   $('#chk-ci80')?.addEventListener('change', (e) => { state.showCi80 = e.target.checked; renderViewForecast(); });
   $('#chk-ci95')?.addEventListener('change', (e) => { state.showCi95 = e.target.checked; renderViewForecast(); });
 
-  // View 3 controls
+  // View 3 controls (sub-pane tabs + toggles)
+  $$('[data-diag-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.diagTab = btn.dataset.diagTab;
+      syncDiagTab();
+    });
+  });
   $$('[data-stat-mode]').forEach((btn) => {
     btn.addEventListener('click', () => { state.statMode = btn.dataset.statMode; renderViewDiagnostics(); });
   });
@@ -749,7 +778,13 @@ function bindEvents() {
     btn.addEventListener('click', () => { state.corrMode = btn.dataset.corrMode; renderViewDiagnostics(); });
   });
 
-  // View 4 actions & reference search
+  // View 4 actions, right tab toggle & reference search
+  $$('[data-paper-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.paperRightTab = btn.dataset.paperTab;
+      syncPaperRightTab();
+    });
+  });
   $('#btn-copy-apa')?.addEventListener('click', () => copyText(PAPER_META.apaCitation, t('toastApa', state.lang)));
   $('#btn-copy-bib')?.addEventListener('click', () => copyText(PAPER_META.bibtex, t('toastBib', state.lang)));
 

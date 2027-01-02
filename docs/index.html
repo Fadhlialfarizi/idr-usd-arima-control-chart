@@ -29,7 +29,7 @@
       document.documentElement.classList.add('is-embedded');
     }
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=2.2" />
+  <link rel="stylesheet" href="css/styles.css?v=2.5" />
 </head>
 <body>
   <a href="#main-stage" class="skip-link" data-i18n="skipLink">Lewati ke konten utama</a>
@@ -241,44 +241,50 @@
 
           <div id="fc-stats-strip" class="stats-strip"></div>
 
-          <div>
-            <div id="chart-forecast" class="full-chart-box"></div>
-            <div class="chart-legend" style="margin-top:6px;">
-              <span class="leg-item"><i class="leg-line" style="background:#f5f7fa;"></i><span data-i18n="fcLegendObs">Historis</span></span>
-              <span class="leg-item"><i class="leg-line leg-line--dashed-blue"></i><span data-i18n="fcLegendPt">Proyeksi</span></span>
-              <span class="leg-item"><i class="leg-swatch" style="background:rgba(59,130,246,0.28);"></i><span data-i18n="fcToggle80">CI 80%</span></span>
-              <span class="leg-item"><i class="leg-swatch" style="background:rgba(59,130,246,0.12);"></i><span data-i18n="fcToggle95">CI 95%</span></span>
-              <span class="leg-item"><i class="leg-line leg-line--dotted"></i><span data-i18n="fcLegendRef">Batas Rp18.000</span></span>
-            </div>
-          </div>
-
-          <div class="note-line">
-            <strong data-i18n="fcTransparencyTitle"></strong>
-            <span data-i18n="fcTransparencyBody"></span>
-          </div>
-
-          <div class="editorial-split">
-            <div class="editorial-col">
-              <div class="editorial-section editorial-section--top-none">
-                <h3 class="sub-section-title" data-i18n="descTitle"></h3>
-                <div id="chart-dist-strip" class="full-chart-box" style="padding:4px 0 2px;"></div>
-                <div id="descriptive-grid" class="desc-list"></div>
-              </div>
-
-              <div class="editorial-section">
-                <div class="section-head-inline">
-                  <h3 class="sub-section-title" style="margin:0;" data-i18n="accTitle"></h3>
-                  <span class="status-txt blue" data-i18n="accBadge">IN-SAMPLE FIT</span>
+          <div class="fc-viewport-grid">
+            <div class="fc-main-col">
+              <div class="fc-chart-region">
+                <div id="chart-forecast" class="full-chart-box full-chart-box--flex"></div>
+                <div class="chart-legend-row">
+                  <div class="chart-legend">
+                    <span class="leg-item"><i class="leg-line" style="background:#f5f7fa;"></i><span data-i18n="fcLegendObs">Historis</span></span>
+                    <span class="leg-item"><i class="leg-line leg-line--dashed-blue"></i><span data-i18n="fcLegendPt">Proyeksi</span></span>
+                    <span class="leg-item"><i class="leg-swatch" style="background:rgba(59,130,246,0.28);"></i><span data-i18n="fcToggle80">CI 80%</span></span>
+                    <span class="leg-item"><i class="leg-swatch" style="background:rgba(59,130,246,0.12);"></i><span data-i18n="fcToggle95">CI 95%</span></span>
+                    <span class="leg-item"><i class="leg-line leg-line--dotted"></i><span data-i18n="fcLegendRef">Batas Rp18.000</span></span>
+                  </div>
                 </div>
-                <p class="sub-section-desc" data-i18n="accNote"></p>
-                <div id="accuracy-table-panel" class="table-wrap"></div>
+              </div>
+
+              <div class="note-line note-line--compact">
+                <strong data-i18n="fcTransparencyTitle"></strong>
+                <span data-i18n="fcTransparencyBody"></span>
+              </div>
+
+              <div class="fc-bottom-split">
+                <div class="editorial-section editorial-section--compact">
+                  <h3 class="sub-section-title" data-i18n="descTitle"></h3>
+                  <div id="chart-dist-strip" class="dist-strip-box"></div>
+                  <div id="descriptive-grid" class="desc-list desc-list--compact"></div>
+                </div>
+
+                <div class="editorial-section editorial-section--compact">
+                  <div class="section-head-inline">
+                    <h3 class="sub-section-title" style="margin:0;" data-i18n="accTitle"></h3>
+                    <span class="status-txt blue" data-i18n="accBadge">IN-SAMPLE FIT</span>
+                  </div>
+                  <div id="accuracy-table-panel" class="table-wrap"></div>
+                  <p class="sub-section-desc sub-section-desc--tight" data-i18n="accNote"></p>
+                </div>
               </div>
             </div>
 
-            <div class="editorial-section editorial-section--top-none">
-              <h3 class="sub-section-title" data-i18n="fcTableTitle"></h3>
-              <div id="forecast-ledger-panel" class="table-wrap table-wrap--scroll"></div>
-            </div>
+            <aside class="fc-side-col">
+              <div class="section-head-inline" style="margin-bottom:6px;flex-shrink:0;">
+                <h3 class="sub-section-title" style="margin:0;" data-i18n="fcTableTitle"></h3>
+              </div>
+              <div id="forecast-ledger-panel" class="table-wrap table-wrap--fill"></div>
+            </aside>
           </div>
         </div>
       </section>
@@ -287,67 +293,74 @@
       <section id="view-diagnostics" class="view-panel" aria-label="Box-Jenkins and Diagnostics">
         <div class="subview-shell">
           <div class="subview-header">
-            <div>
-              <h2 data-i18n="diagPageTitle">Box–Jenkins &amp; Diagnostik Residual</h2>
-              <p data-i18n="diagPageSub"></p>
-            </div>
-            <div class="chip-row">
-              <button type="button" class="filter-chip active" data-stat-mode="level" data-i18n="statLevel">Level (Yₜ)</button>
-              <button type="button" class="filter-chip" data-stat-mode="diff1" data-i18n="statDiff1">Diff. 1 (ΔYₜ)</button>
-              <span aria-hidden="true" style="color:var(--ink-dim);padding:0 2px;">|</span>
-              <button type="button" class="filter-chip active" data-corr-mode="acf">ACF</button>
-              <button type="button" class="filter-chip" data-corr-mode="pacf">PACF</button>
+            <h2 data-i18n="diagPageTitle">Box–Jenkins &amp; Diagnostik</h2>
+            <div class="inline-mode-tabs diag-mode-tabs" role="tablist" aria-label="Diagnostics view">
+              <button type="button" class="inline-tab active" data-diag-tab="model" role="tab" aria-selected="true" data-i18n="diagTabModel">Identifikasi &amp; Model</button>
+              <button type="button" class="inline-tab" data-diag-tab="residual" role="tab" aria-selected="false" data-i18n="diagTabResidual">Diagnostik Residual</button>
             </div>
           </div>
 
-          <div id="diag-stats-strip" class="stats-strip"></div>
-
-          <div class="charts-2col">
-            <div>
-              <h3 class="sub-section-title" data-i18n="statTitle"></h3>
-              <div id="chart-stationarity" class="full-chart-box"></div>
-            </div>
-            <div>
-              <h3 class="sub-section-title" data-i18n="corrTitle"></h3>
-              <div id="chart-correlogram" class="full-chart-box"></div>
-              <div class="chart-legend" style="margin-top:4px;">
-                <span class="leg-item"><i class="leg-dot" style="background:#ef4444;"></i><span data-i18n="corrLegendSig">Melampaui batas</span></span>
-                <span class="leg-item"><i class="leg-dot" style="background:#60a5fa;"></i><span data-i18n="corrLegendIn">Dalam batas</span></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="editorial-section">
-            <div class="editorial-split">
-              <div>
-                <h3 class="sub-section-title" data-i18n="eqTitle"></h3>
-                <div class="formula-strip">ΔYₜ = 7.7020 + εₜ + 0.0149εₜ₋₁ − 0.3282εₜ₋₂ + 0.1373εₜ₋₃</div>
-                <div id="fit-table-panel" class="table-wrap" style="margin-top:12px;"></div>
-              </div>
-              <div>
-                <h3 class="sub-section-title" data-i18n="paramTitle"></h3>
-                <div id="param-table-panel" class="table-wrap"></div>
-                <p class="sub-section-desc mono" style="margin-top:10px;font-size:10.5px;color:var(--ink-dim);" data-i18n="sigFootnote"></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="editorial-section">
-            <div class="editorial-split">
-              <div>
-                <div class="section-head-inline">
-                  <h3 class="sub-section-title" style="margin:0;" data-i18n="diagTitle"></h3>
-                  <span class="status-txt safe" data-i18n="diagPass">LOLOS</span>
+          <!-- Sub-pane A: Identifikasi & Model -->
+          <div id="diag-pane-model" class="diag-pane is-active">
+            <div class="diag-top-2col">
+              <div class="diag-chart-cell">
+                <div class="section-head-inline" style="margin-bottom:6px;">
+                  <h3 class="sub-section-title" style="margin:0;" data-i18n="statTitle">Stasioneritas</h3>
+                  <div class="chip-row">
+                    <button type="button" class="filter-chip filter-chip--sm active" data-stat-mode="level" data-i18n="statLevel">Level</button>
+                    <button type="button" class="filter-chip filter-chip--sm" data-stat-mode="diff1" data-i18n="statDiff1">ΔYₜ</button>
+                  </div>
                 </div>
-                <div id="diagnostics-matrix-panel" class="table-wrap"></div>
+                <div id="chart-stationarity" class="full-chart-box full-chart-box--flex"></div>
               </div>
-              <div>
-                <h3 class="sub-section-title" data-i18n="qqTitle"></h3>
-                <div id="chart-qq" class="full-chart-box"></div>
-                <div class="chart-legend" style="margin-top:4px;">
-                  <span class="leg-item"><i class="leg-dot" style="background:#60a5fa;"></i><span data-i18n="qqLegendIn">Dalam ±2σ</span></span>
-                  <span class="leg-item"><i class="leg-dot" style="background:#ef4444;"></i><span data-i18n="qqLegendOoc">Titik |z| &gt; 2</span></span>
+
+              <div class="diag-chart-cell">
+                <div class="section-head-inline" style="margin-bottom:6px;">
+                  <h3 class="sub-section-title" style="margin:0;" data-i18n="corrTitle">ACF / PACF (idrd1)</h3>
+                  <div class="chip-row">
+                    <button type="button" class="filter-chip filter-chip--sm active" data-corr-mode="acf">ACF</button>
+                    <button type="button" class="filter-chip filter-chip--sm" data-corr-mode="pacf">PACF</button>
+                  </div>
                 </div>
+                <div id="chart-correlogram" class="full-chart-box full-chart-box--flex"></div>
+              </div>
+            </div>
+
+            <div class="diag-bottom-2col">
+              <div class="diag-table-col">
+                <h3 class="sub-section-title" data-i18n="eqTitle">ARIMA(0,1,3) + Drift (Tab. 3.5)</h3>
+                <div class="formula-strip formula-strip--compact">ΔYₜ = 7.7020 + εₜ + 0.0149εₜ₋₁ − 0.3282εₜ₋₂ + 0.1373εₜ₋₃</div>
+                <div id="fit-strip-inline" class="fit-inline-strip mono"></div>
+                <div id="stat-summary-inline" class="stat-summary-inline mono"></div>
+              </div>
+
+              <div class="diag-table-col">
+                <h3 class="sub-section-title" data-i18n="paramTitle">Parameter (Tab. 3.6)</h3>
+                <div id="param-table-panel" class="table-wrap table-wrap--spacious"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-pane B: Diagnostik Residual -->
+          <div id="diag-pane-residual" class="diag-pane">
+            <div class="diag-res-2col">
+              <div class="diag-table-col">
+                <div class="section-head-inline" style="margin-bottom:8px;">
+                  <h3 class="sub-section-title" style="margin:0;" data-i18n="diagTitle">Uji Asumsi Residual (Tab. 3.7–3.9)</h3>
+                  <span class="status-txt safe" data-i18n="diagPass">LOLOS SEMUA</span>
+                </div>
+                <div id="diagnostics-matrix-panel" class="table-wrap table-wrap--spacious"></div>
+              </div>
+
+              <div class="diag-chart-cell">
+                <div class="section-head-inline" style="margin-bottom:8px;">
+                  <h3 class="sub-section-title" style="margin:0;" data-i18n="qqTitle">QQ-Plot Residual</h3>
+                  <div class="chart-legend chart-legend--micro">
+                    <span class="leg-item"><i class="leg-dot" style="background:#60a5fa;"></i><span data-i18n="qqLegendIn">±2σ</span></span>
+                    <span class="leg-item"><i class="leg-dot" style="background:#ef4444;"></i><span data-i18n="qqLegendOoc">|z|&gt;2</span></span>
+                  </div>
+                </div>
+                <div id="chart-qq" class="full-chart-box full-chart-box--flex"></div>
               </div>
             </div>
           </div>
@@ -357,64 +370,68 @@
       <!-- ============ VIEW 4: PAPER & POLICY ============ -->
       <section id="view-paper" class="view-panel" aria-label="Paper and Policy">
         <div class="subview-shell">
-          <div class="subview-header">
-            <div>
-              <h2 id="paper-title-main">Deteksi Sinyal Out-of-Control pada Peramalan Nilai Tukar Melalui Pendekatan ARIMA-Control Chart</h2>
-              <p>Seminar Nasional Statistika XIV (2026) · Departemen Statistika FMIPA Universitas Padjadjaran · ISSN 2599-2546 / 2087-2590</p>
+          <div class="subview-header subview-header--paper">
+            <div style="min-width:0;flex:1;">
+              <h2 id="paper-title-main" class="paper-h2-compact">Deteksi Sinyal Out-of-Control pada Peramalan Nilai Tukar Melalui Pendekatan ARIMA-Control Chart</h2>
+              <p>Seminar Nasional Statistika XIV (2026) · Departemen Statistika FMIPA Unpad · ISSN 2599-2546 / 2087-2590</p>
             </div>
-            <a class="filter-chip active" href="../paper/Makalah_ARIMA_Control_Chart_SNS_XIV_2026.pdf" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenPdf">Buka PDF Lengkap ↗</a>
+            <div class="chip-row" style="flex-shrink:0;">
+              <span id="paper-feedback" class="paper-feedback mono" aria-live="polite"></span>
+              <button type="button" id="btn-copy-apa" class="filter-chip" data-i18n="btnCopyApa">Salin APA</button>
+              <button type="button" id="btn-copy-bib" class="filter-chip" data-i18n="btnCopyBib">Salin BibTeX</button>
+              <a class="filter-chip" href="https://github.com/Fadhlialfarizi/idr-usd-arima-control-chart" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenRepo">Repo ↗</a>
+              <a class="filter-chip active" href="../paper/Makalah_ARIMA_Control_Chart_SNS_XIV_2026.pdf" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenPdf">PDF ↗</a>
+            </div>
           </div>
 
-          <div class="paper-actions-bar" role="group" aria-label="Citation and links">
-            <button type="button" id="btn-copy-apa" class="filter-chip" data-i18n="btnCopyApa">Salin APA</button>
-            <button type="button" id="btn-copy-bib" class="filter-chip" data-i18n="btnCopyBib">Salin BibTeX</button>
-            <a class="filter-chip" href="https://github.com/Fadhlialfarizi/idr-usd-arima-control-chart" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenRepo">Lihat Repositori ↗</a>
-            <span id="paper-feedback" class="paper-feedback mono" aria-live="polite"></span>
-          </div>
-
-          <div class="paper-grid">
-            <div class="editorial-col">
+          <div class="paper-viewport-grid">
+            <div class="paper-left-col">
               <div class="editorial-section editorial-section--top-none">
                 <h3 class="sub-section-title" data-i18n="metaAbstract">Abstrak</h3>
-                <p id="paper-abstract" class="editorial-text"></p>
+                <p id="paper-abstract" class="editorial-text editorial-text--compact"></p>
                 <div id="paper-keywords" class="kw-strip"></div>
               </div>
 
-              <div class="editorial-section">
+              <div class="editorial-section editorial-section--compact">
                 <h3 class="sub-section-title" data-i18n="policyTitle"></h3>
                 <div id="policy-panel"></div>
               </div>
 
-              <div class="editorial-section">
+              <div class="editorial-section editorial-section--compact">
                 <h3 class="sub-section-title" data-i18n="roadmapTitle"></h3>
-                <p class="editorial-text" data-i18n="conclusionText"></p>
-                <div id="roadmap-panel" class="roadmap-list"></div>
+                <p class="editorial-text editorial-text--compact" data-i18n="conclusionText"></p>
+                <div id="roadmap-panel" class="roadmap-list roadmap-list--compact"></div>
               </div>
             </div>
 
-            <div class="editorial-col">
-              <div class="editorial-section editorial-section--top-none">
+            <aside class="paper-right-col">
+              <div class="editorial-section editorial-section--top-none" style="flex-shrink:0;">
                 <h3 class="sub-section-title" data-i18n="metaTitle"></h3>
-                <div id="meta-panel" class="meta-list"></div>
+                <div id="meta-panel" class="meta-list meta-list--compact"></div>
               </div>
 
-              <div class="editorial-section">
-                <h3 class="sub-section-title" data-i18n="transpTitle"></h3>
-                <div id="transparency-panel"></div>
-              </div>
-
-              <div class="editorial-section">
-                <div class="section-head-inline">
-                  <h3 class="sub-section-title" style="margin:0;" data-i18n="refTitle"></h3>
+              <div class="paper-right-tabs-wrap">
+                <div class="paper-right-tabhead">
+                  <div class="inline-mode-tabs" role="tablist">
+                    <button type="button" class="inline-tab active" data-paper-tab="refs" data-i18n="paperTabRefs">Daftar Pustaka (16)</button>
+                    <button type="button" class="inline-tab" data-paper-tab="transparency" data-i18n="paperTabTransp">Transparansi (4)</button>
+                  </div>
                   <span id="ref-count" class="panel-meta mono">16 / 16</span>
                 </div>
-                <div class="search-line">
-                  <input id="ref-search" type="search" class="search-input" data-i18n-placeholder="refPlaceholder" placeholder="Cari penulis, tahun, atau judul..." autocomplete="off" />
-                  <button type="button" id="ref-clear" class="filter-chip" data-i18n="refClear">Hapus</button>
+
+                <div id="paper-tab-refs" class="paper-tab-pane is-active">
+                  <div class="search-line">
+                    <input id="ref-search" type="search" class="search-input" data-i18n-placeholder="refPlaceholder" placeholder="Cari penulis, tahun, atau judul..." autocomplete="off" />
+                    <button type="button" id="ref-clear" class="filter-chip" data-i18n="refClear">Hapus</button>
+                  </div>
+                  <ul id="ref-list" class="ref-list ref-list--fill"></ul>
                 </div>
-                <ul id="ref-list" class="ref-list"></ul>
+
+                <div id="paper-tab-transparency" class="paper-tab-pane">
+                  <div id="transparency-panel" class="transp-scroll"></div>
+                </div>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
@@ -485,6 +502,6 @@
 
   <div id="chart-tooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
 
-  <script type="module" src="js/app.js?v=2.2"></script>
+  <script type="module" src="js/app.js?v=2.5"></script>
 </body>
 </html>
