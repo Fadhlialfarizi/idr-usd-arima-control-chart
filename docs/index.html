@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>IDR/USD ARIMA–SPC — Obsidian Cockpit · SNS XIV (2026)</title>
+  <meta name="description" content="Interactive paper companion for 'Deteksi Sinyal Out-of-Control pada Peramalan Nilai Tukar Melalui Pendekatan ARIMA-Control Chart' (Seminar Nasional Statistika XIV, 2026, Universitas Padjadjaran)." />
+  <meta name="author" content="Muhamad Fadhli Alfarizi, Rayyan Ilyas Fadani" />
+  <meta name="theme-color" content="#07080a" />
+  <link rel="canonical" href="https://fadhlialfarizi.github.io/idr-usd-arima-control-chart/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0e'/%3E%3Cpath d='M5 20l5-6 5 4 5-9 7 5' fill='none' stroke='%23f5f7fa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='5' y1='10' x2='27' y2='10' stroke='%23ef4444' stroke-width='1.4' stroke-dasharray='2.5 2.5'/%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="IDR/USD ARIMA–SPC" />
+  <meta property="og:url" content="https://fadhlialfarizi.github.io/idr-usd-arima-control-chart/" />
+  <meta property="og:title" content="IDR/USD ARIMA–SPC — Out-of-Control Signal Detection (SNS XIV 2026)" />
+  <meta property="og:description" content="Interactive residual I-Chart (±2σ vs ±3σ), 30-day forecast, and Box–Jenkins diagnostics for IDR/USD (Jan–May 2026, N = 148)." />
+  <meta property="og:image" content="https://fadhlialfarizi.github.io/idr-usd-arima-control-chart/og-image.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    try {
+      if (window.self !== window.top) document.documentElement.classList.add('is-embedded');
+    } catch (_) {
+      document.documentElement.classList.add('is-embedded');
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=2.2" />
+</head>
+<body>
+  <a href="#main-stage" class="skip-link" data-i18n="skipLink">Lewati ke konten utama</a>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app-shell">
+    <!-- Mobile-only slim top utility bar (desktop stays chrome-free like Rupiah Performance) -->
+    <div class="mobile-bar">
+      <div class="mobile-brand">
+        <span id="mobile-brand-dot" class="mobile-brand-dot" aria-hidden="true"></span>
+        <span>IDR/USD ARIMA–SPC</span>
+      </div>
+      <div class="mobile-bar-actions">
+        <div class="lang-switch" role="group" data-i18n-aria="langGroupAria" aria-label="Pilih bahasa">
+          <button type="button" data-lang-btn="id" aria-pressed="true" class="active">ID</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="dock-icon-btn" href="../paper/Makalah_ARIMA_Control_Chart_SNS_XIV_2026.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="pdfAria" aria-label="Buka PDF makalah">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6M8 13h8M8 17h5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- ==================== MAIN STAGE ==================== -->
+    <main id="main-stage" class="stage" tabindex="-1">
+
+      <!-- ============ VIEW 1: OPEN OBSIDIAN COCKPIT (SPC MONITOR) ============ -->
+      <section id="view-spc" class="view-panel active" aria-label="SPC Monitor">
+        <div class="cockpit-grid">
+
+          <!-- LEFT: Borderless Full-Bleed Obsidian Hero Stage -->
+          <div class="cockpit-hero">
+            <div class="hero-top">
+              <header class="hero-header">
+                <div class="hero-meta mono">
+                  <a href="http://prosiding.statistics.unpad.ac.id" target="_blank" rel="noopener noreferrer" class="hero-venue-link">SNS XIV · 2026</a>
+                  <span aria-hidden="true">·</span>
+                  <span>N = 148</span>
+                </div>
+                <h1 class="hero-title">IDR/USD <span>ARIMA–SPC</span></h1>
+                <p id="hero-subtitle" class="hero-subtitle"></p>
+              </header>
+
+              <!-- Borderless Editorial KPI Row (3 crisp stats) -->
+              <div class="hero-kpis" aria-label="Key indicators">
+                <div class="hkpi">
+                  <div class="hkpi-val tabular" id="kpi-spot">17.819<span>Rp</span></div>
+                  <div class="hkpi-label" data-i18n="kpiSpotShort">Spot · 28 Mei</div>
+                </div>
+                <div class="hkpi">
+                  <div class="hkpi-val tabular blue-text" id="kpi-drift">+7,70<span>/hari</span></div>
+                  <div class="hkpi-label" data-i18n="kpiDriftShort">Drift</div>
+                </div>
+                <div class="hkpi">
+                  <div class="hkpi-val tabular crit-text" id="kpi-ooc-val">9<span>/ 148</span></div>
+                  <div class="hkpi-label" id="kpi-ooc-label">OOC ±2,0σ</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Open Seamless Hero Chart (NO rectangle card wall, NO caption clutter) -->
+            <div class="hero-chart-stage">
+              <div class="hero-chart-head">
+                <div class="chart-legend" id="hero-chart-legend"></div>
+              </div>
+              <div id="hero-chart-mount" class="hero-svg-mount"></div>
+            </div>
+
+            <!-- Bottom Seamless Action Row -->
+            <div class="hero-bottom">
+              <div class="hero-callout">
+                <svg id="hero-alert-icon" class="callout-icon crit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 9v4M12 17h.01" />
+                  <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+                </svg>
+                <div class="hero-callout-text">
+                  <strong id="hero-callout-title"></strong>
+                  <span id="hero-callout-sub"></span>
+                </div>
+              </div>
+
+              <div class="hero-cta-group">
+                <div class="inline-mode-tabs" role="group" aria-label="Hero chart view">
+                  <button type="button" class="inline-tab active" data-hero-mode="residual" data-i18n="heroTabResidual">Residual</button>
+                  <button type="button" class="inline-tab" data-hero-mode="naive" data-i18n="heroTabNaive">Kurs Mentah</button>
+                </div>
+                <button id="hero-primary-cta" type="button" class="cta-white">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v18M3 12h18" />
+                  </svg>
+                  <span id="hero-cta-text">Simulasi ±3,0σ</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Matte Obsidian Inspector Panel (single left 1px hairline) -->
+          <aside class="cockpit-panel" aria-label="Signal inspector and control composition">
+
+            <div class="panel-focus">
+              <div class="panel-section-head">
+                <h2 class="panel-kicker" data-i18n="inspectorTitle">Inspektor Sinyal</h2>
+                <span id="focus-meta-right" class="panel-meta mono"></span>
+              </div>
+
+              <div class="focus-hero">
+                <div id="focus-obs-box" class="focus-iso-box mono crit">#146</div>
+                <div class="focus-info">
+                  <strong id="focus-title" class="focus-title"></strong>
+                  <span id="focus-sub" class="focus-sub"></span>
+                  <span id="focus-date-line" class="focus-meta mono"></span>
+                </div>
+                <div id="focus-z-val" class="focus-z tabular crit">+2,64σ</div>
+              </div>
+
+              <!-- Thin 2px Hairline Z-Score Scrub Track -->
+              <div class="focus-track-wrap" aria-hidden="true">
+                <div class="focus-track-bar">
+                  <span id="focus-track-lcl" class="track-tick lim" style="left:18.75%"></span>
+                  <span class="track-tick" style="left:50%"></span>
+                  <span id="focus-track-ucl" class="track-tick lim" style="left:81.25%"></span>
+                  <span id="focus-track-fill" class="track-fill"></span>
+                  <span id="focus-track-dot" class="track-dot crit"></span>
+                </div>
+                <div class="focus-track-labels mono">
+                  <span id="focus-track-lcl-lbl">LCL −2,0</span>
+                  <span>CL 0</span>
+                  <span id="focus-track-ucl-lbl">UCL +2,0</span>
+                </div>
+              </div>
+
+              <!-- Flat Inline Micro-Metrics -->
+              <div id="focus-mini-metrics" class="focus-mini-metrics"></div>
+
+              <!-- Borderless Phase Filter + Circular Prev/Next Steppers -->
+              <div class="panel-controls">
+                <div class="layer-tabs" role="group" aria-label="Phase filter">
+                  <button type="button" class="layer-tab active" data-phase="all" data-i18n="phaseAll">Semua</button>
+                  <button type="button" class="layer-tab" data-phase="phase1" data-i18n="phase1">Obs 1–84</button>
+                  <button type="button" class="layer-tab" data-phase="phase2" data-i18n="phase2">Obs 85–148</button>
+                </div>
+                <div class="stepper-pair">
+                  <button id="btn-prev-ooc" type="button" class="circle-btn" data-i18n-aria="inspPrev" aria-label="Sinyal sebelumnya">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+                  </button>
+                  <button id="btn-next-ooc" type="button" class="circle-btn circle-btn--white" data-i18n-aria="inspNext" aria-label="Sinyal berikutnya">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Borderless OOC Signal Queue -->
+              <div class="queue-section">
+                <div class="queue-head">
+                  <span id="queue-title"></span>
+                  <button type="button" id="queue-goto-forecast" class="text-link" data-i18n="queueShowForecast">Proyeksi 30H →</button>
+                </div>
+                <div id="signal-queue" class="signal-queue" role="list"></div>
+              </div>
+            </div>
+
+            <!-- Panel Bottom: Single Sleek Capsule Bar + Inline Stats + 3-Dash Sensitivity -->
+            <div class="panel-bottom">
+              <div class="panel-section-head">
+                <h2 class="panel-kicker" data-i18n="mixTitle">Komposisi Kendali</h2>
+                <span id="mix-alpha-meta" class="panel-meta mono">α = 4,55%</span>
+              </div>
+              <div id="mix-stacked-wrap"></div>
+              <div id="mix-inline-stats" class="mix-inline-stats mono"></div>
+
+              <div class="dash-controls">
+                <div class="dash-row">
+                  <span class="dash-label" data-i18n="dashSensitivity">Batas (k·σ)</span>
+                  <div class="dash-segments" role="group" aria-label="Preset pengali k·σ">
+                    <button type="button" class="dash-seg" data-dash-k="1.5" title="±1.5σ" aria-label="Set ±1.5σ"></button>
+                    <button type="button" class="dash-seg active crit" data-dash-k="2.0" title="±2.0σ (Paper)" aria-label="Set ±2.0σ"></button>
+                    <button type="button" class="dash-seg" data-dash-k="3.0" title="±3.0σ (Shewhart)" aria-label="Set ±3.0σ"></button>
+                  </div>
+                  <span id="dash-k-val" class="dash-val mono">±2,0σ</span>
+                </div>
+                <div class="dash-row">
+                  <span class="dash-label" data-i18n="dashPaperLabel">SNS XIV</span>
+                  <button type="button" id="dash-goto-paper" class="text-link" data-i18n="dashPaperLink">Makalah →</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ VIEW 2: 30-DAY FORECAST ============ -->
+      <section id="view-forecast" class="view-panel" aria-label="30-Day Forecast">
+        <div class="subview-shell">
+          <div class="subview-header">
+            <div>
+              <h2 data-i18n="fcTitle">Proyeksi 30 Hari · IDR/USD</h2>
+              <p data-i18n="fcSubtitle"></p>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="filter-chip active" data-fc-zoom="full" data-i18n="fcZoomFull">Penuh (178H)</button>
+              <button type="button" class="filter-chip" data-fc-zoom="60d" data-i18n="fcZoom60">60H Terakhir</button>
+              <label class="check-inline"><input type="checkbox" id="chk-ci80" checked /><span data-i18n="fcToggle80">CI 80%</span></label>
+              <label class="check-inline"><input type="checkbox" id="chk-ci95" checked /><span data-i18n="fcToggle95">CI 95%</span></label>
+            </div>
+          </div>
+
+          <div id="fc-stats-strip" class="stats-strip"></div>
+
+          <div>
+            <div id="chart-forecast" class="full-chart-box"></div>
+            <div class="chart-legend" style="margin-top:6px;">
+              <span class="leg-item"><i class="leg-line" style="background:#f5f7fa;"></i><span data-i18n="fcLegendObs">Historis</span></span>
+              <span class="leg-item"><i class="leg-line leg-line--dashed-blue"></i><span data-i18n="fcLegendPt">Proyeksi</span></span>
+              <span class="leg-item"><i class="leg-swatch" style="background:rgba(59,130,246,0.28);"></i><span data-i18n="fcToggle80">CI 80%</span></span>
+              <span class="leg-item"><i class="leg-swatch" style="background:rgba(59,130,246,0.12);"></i><span data-i18n="fcToggle95">CI 95%</span></span>
+              <span class="leg-item"><i class="leg-line leg-line--dotted"></i><span data-i18n="fcLegendRef">Batas Rp18.000</span></span>
+            </div>
+          </div>
+
+          <div class="note-line">
+            <strong data-i18n="fcTransparencyTitle"></strong>
+            <span data-i18n="fcTransparencyBody"></span>
+          </div>
+
+          <div class="editorial-split">
+            <div class="editorial-col">
+              <div class="editorial-section editorial-section--top-none">
+                <h3 class="sub-section-title" data-i18n="descTitle"></h3>
+                <div id="chart-dist-strip" class="full-chart-box" style="padding:4px 0 2px;"></div>
+                <div id="descriptive-grid" class="desc-list"></div>
+              </div>
+
+              <div class="editorial-section">
+                <div class="section-head-inline">
+                  <h3 class="sub-section-title" style="margin:0;" data-i18n="accTitle"></h3>
+                  <span class="status-txt blue" data-i18n="accBadge">IN-SAMPLE FIT</span>
+                </div>
+                <p class="sub-section-desc" data-i18n="accNote"></p>
+                <div id="accuracy-table-panel" class="table-wrap"></div>
+              </div>
+            </div>
+
+            <div class="editorial-section editorial-section--top-none">
+              <h3 class="sub-section-title" data-i18n="fcTableTitle"></h3>
+              <div id="forecast-ledger-panel" class="table-wrap table-wrap--scroll"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ VIEW 3: BOX-JENKINS & DIAGNOSTICS ============ -->
+      <section id="view-diagnostics" class="view-panel" aria-label="Box-Jenkins and Diagnostics">
+        <div class="subview-shell">
+          <div class="subview-header">
+            <div>
+              <h2 data-i18n="diagPageTitle">Box–Jenkins &amp; Diagnostik Residual</h2>
+              <p data-i18n="diagPageSub"></p>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="filter-chip active" data-stat-mode="level" data-i18n="statLevel">Level (Yₜ)</button>
+              <button type="button" class="filter-chip" data-stat-mode="diff1" data-i18n="statDiff1">Diff. 1 (ΔYₜ)</button>
+              <span aria-hidden="true" style="color:var(--ink-dim);padding:0 2px;">|</span>
+              <button type="button" class="filter-chip active" data-corr-mode="acf">ACF</button>
+              <button type="button" class="filter-chip" data-corr-mode="pacf">PACF</button>
+            </div>
+          </div>
+
+          <div id="diag-stats-strip" class="stats-strip"></div>
+
+          <div class="charts-2col">
+            <div>
+              <h3 class="sub-section-title" data-i18n="statTitle"></h3>
+              <div id="chart-stationarity" class="full-chart-box"></div>
+            </div>
+            <div>
+              <h3 class="sub-section-title" data-i18n="corrTitle"></h3>
+              <div id="chart-correlogram" class="full-chart-box"></div>
+              <div class="chart-legend" style="margin-top:4px;">
+                <span class="leg-item"><i class="leg-dot" style="background:#ef4444;"></i><span data-i18n="corrLegendSig">Melampaui batas</span></span>
+                <span class="leg-item"><i class="leg-dot" style="background:#60a5fa;"></i><span data-i18n="corrLegendIn">Dalam batas</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="editorial-section">
+            <div class="editorial-split">
+              <div>
+                <h3 class="sub-section-title" data-i18n="eqTitle"></h3>
+                <div class="formula-strip">ΔYₜ = 7.7020 + εₜ + 0.0149εₜ₋₁ − 0.3282εₜ₋₂ + 0.1373εₜ₋₃</div>
+                <div id="fit-table-panel" class="table-wrap" style="margin-top:12px;"></div>
+              </div>
+              <div>
+                <h3 class="sub-section-title" data-i18n="paramTitle"></h3>
+                <div id="param-table-panel" class="table-wrap"></div>
+                <p class="sub-section-desc mono" style="margin-top:10px;font-size:10.5px;color:var(--ink-dim);" data-i18n="sigFootnote"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="editorial-section">
+            <div class="editorial-split">
+              <div>
+                <div class="section-head-inline">
+                  <h3 class="sub-section-title" style="margin:0;" data-i18n="diagTitle"></h3>
+                  <span class="status-txt safe" data-i18n="diagPass">LOLOS</span>
+                </div>
+                <div id="diagnostics-matrix-panel" class="table-wrap"></div>
+              </div>
+              <div>
+                <h3 class="sub-section-title" data-i18n="qqTitle"></h3>
+                <div id="chart-qq" class="full-chart-box"></div>
+                <div class="chart-legend" style="margin-top:4px;">
+                  <span class="leg-item"><i class="leg-dot" style="background:#60a5fa;"></i><span data-i18n="qqLegendIn">Dalam ±2σ</span></span>
+                  <span class="leg-item"><i class="leg-dot" style="background:#ef4444;"></i><span data-i18n="qqLegendOoc">Titik |z| &gt; 2</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ VIEW 4: PAPER & POLICY ============ -->
+      <section id="view-paper" class="view-panel" aria-label="Paper and Policy">
+        <div class="subview-shell">
+          <div class="subview-header">
+            <div>
+              <h2 id="paper-title-main">Deteksi Sinyal Out-of-Control pada Peramalan Nilai Tukar Melalui Pendekatan ARIMA-Control Chart</h2>
+              <p>Seminar Nasional Statistika XIV (2026) · Departemen Statistika FMIPA Universitas Padjadjaran · ISSN 2599-2546 / 2087-2590</p>
+            </div>
+            <a class="filter-chip active" href="../paper/Makalah_ARIMA_Control_Chart_SNS_XIV_2026.pdf" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenPdf">Buka PDF Lengkap ↗</a>
+          </div>
+
+          <div class="paper-actions-bar" role="group" aria-label="Citation and links">
+            <button type="button" id="btn-copy-apa" class="filter-chip" data-i18n="btnCopyApa">Salin APA</button>
+            <button type="button" id="btn-copy-bib" class="filter-chip" data-i18n="btnCopyBib">Salin BibTeX</button>
+            <a class="filter-chip" href="https://github.com/Fadhlialfarizi/idr-usd-arima-control-chart" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenRepo">Lihat Repositori ↗</a>
+            <span id="paper-feedback" class="paper-feedback mono" aria-live="polite"></span>
+          </div>
+
+          <div class="paper-grid">
+            <div class="editorial-col">
+              <div class="editorial-section editorial-section--top-none">
+                <h3 class="sub-section-title" data-i18n="metaAbstract">Abstrak</h3>
+                <p id="paper-abstract" class="editorial-text"></p>
+                <div id="paper-keywords" class="kw-strip"></div>
+              </div>
+
+              <div class="editorial-section">
+                <h3 class="sub-section-title" data-i18n="policyTitle"></h3>
+                <div id="policy-panel"></div>
+              </div>
+
+              <div class="editorial-section">
+                <h3 class="sub-section-title" data-i18n="roadmapTitle"></h3>
+                <p class="editorial-text" data-i18n="conclusionText"></p>
+                <div id="roadmap-panel" class="roadmap-list"></div>
+              </div>
+            </div>
+
+            <div class="editorial-col">
+              <div class="editorial-section editorial-section--top-none">
+                <h3 class="sub-section-title" data-i18n="metaTitle"></h3>
+                <div id="meta-panel" class="meta-list"></div>
+              </div>
+
+              <div class="editorial-section">
+                <h3 class="sub-section-title" data-i18n="transpTitle"></h3>
+                <div id="transparency-panel"></div>
+              </div>
+
+              <div class="editorial-section">
+                <div class="section-head-inline">
+                  <h3 class="sub-section-title" style="margin:0;" data-i18n="refTitle"></h3>
+                  <span id="ref-count" class="panel-meta mono">16 / 16</span>
+                </div>
+                <div class="search-line">
+                  <input id="ref-search" type="search" class="search-input" data-i18n-placeholder="refPlaceholder" placeholder="Cari penulis, tahun, atau judul..." autocomplete="off" />
+                  <button type="button" id="ref-clear" class="filter-chip" data-i18n="refClear">Hapus</button>
+                </div>
+                <ul id="ref-list" class="ref-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== SLIM BOTTOM UTILITY DOCK (mirrors Rupiah Performance) ==================== -->
+    <footer class="cockpit-dock" role="contentinfo">
+      <div class="dock-left">
+        <div class="dock-stepper" role="group" aria-label="Control limit multiplier">
+          <button type="button" id="dock-k-dec" class="dock-step-btn" aria-label="Decrease k·σ">‹</button>
+          <button type="button" id="dock-k-toggle" class="dock-k-readout" title="Toggle ±2.0σ vs ±3.0σ">
+            <span class="k-dot" aria-hidden="true"></span>
+            <span id="dock-k-text" class="mono">±2,0σ</span>
+          </button>
+          <button type="button" id="dock-k-inc" class="dock-step-btn" aria-label="Increase k·σ">›</button>
+        </div>
+        <a class="dock-icon-btn" href="../paper/Makalah_ARIMA_Control_Chart_SNS_XIV_2026.pdf" target="_blank" rel="noopener noreferrer" data-i18n-aria="pdfAria" title="PDF Makalah">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6M8 13h8M8 17h5" />
+          </svg>
+        </a>
+      </div>
+
+      <nav class="dock-nav" data-i18n-aria="navAria" aria-label="Navigasi dashboard">
+        <button type="button" class="nav-item active" data-view="spc" aria-current="page" title="SPC Monitor (1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+          <span class="nav-lbl" data-i18n="navShortSpc">SPC</span>
+        </button>
+        <button type="button" class="nav-item" data-view="forecast" title="Proyeksi 30H (2)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 17l5-5 4 3 5-7 4 4" />
+            <path d="M3 7h18" stroke-dasharray="3 3" opacity="0.55" />
+          </svg>
+          <span class="nav-lbl" data-i18n="navShortFc">Proyeksi</span>
+        </button>
+        <button type="button" class="nav-item" data-view="diagnostics" title="Box–Jenkins & Diagnostik (3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 20V11M10 20V5M16 20v-7M22 20v-9" />
+          </svg>
+          <span class="nav-lbl" data-i18n="navShortDiag">Audit</span>
+        </button>
+        <button type="button" class="nav-item" data-view="paper" title="Makalah & Kebijakan (4)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span class="nav-lbl" data-i18n="navShortPaper">Makalah</span>
+        </button>
+      </nav>
+
+      <div class="dock-right">
+        <div class="lang-switch" role="group" data-i18n-aria="langGroupAria" aria-label="Pilih bahasa">
+          <button type="button" data-lang-btn="id" aria-pressed="true" class="active">ID</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+        <div class="dock-slider-wrap">
+          <span id="dock-slider-label" class="mono">k·σ</span>
+          <input id="dock-k-slider" type="range" min="1.5" max="3.0" step="0.1" value="2.0" aria-label="Control limit multiplier k·σ" />
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="chart-tooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script type="module" src="js/app.js?v=2.2"></script>
+</body>
+</html>

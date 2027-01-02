@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="bg" cx="62%" cy="45%" r="68%">
+      <stop offset="0%" stop-color="#14171f" />
+      <stop offset="55%" stop-color="#090a0d" />
+      <stop offset="100%" stop-color="#07080a" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect x="34" y="34" width="1132" height="562" rx="16" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1.2" />
+
+  <!-- Meta pill -->
+  <rect x="74" y="68" width="330" height="34" rx="17" fill="#0e1015" stroke="rgba(255,255,255,0.16)" />
+  <text x="239" y="90" text-anchor="middle" fill="#f5f7fa" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600">SNS XIV 2026 · ARIMA(0,1,3) + Drift</text>
+
+  <!-- Title -->
+  <text x="74" y="176" fill="#f5f7fa" font-family="Inter, system-ui, sans-serif" font-size="58" font-weight="500" letter-spacing="-1.5">IDR/USD <tspan fill="rgba(245,247,250,0.48)">ARIMA–SPC</tspan></text>
+  <text x="74" y="226" fill="rgba(245,247,250,0.58)" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="400">Residual Individual Control Chart · Jan – May 2026 (N = 148)</text>
+
+  <!-- Seamless Residual I-Chart visual -->
+  <g transform="translate(74, 272)">
+    <rect x="0" y="38" width="930" height="114" fill="rgba(59,130,246,0.07)" />
+    <line x1="0" y1="38" x2="930" y2="38" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="8 6" opacity="0.88" />
+    <line x1="0" y1="95" x2="930" y2="95" stroke="rgba(245,247,250,0.34)" stroke-width="1.2" />
+    <line x1="0" y1="152" x2="930" y2="152" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="8 6" opacity="0.88" />
+
+    <text x="948" y="43" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">UCL +77.2</text>
+    <text x="948" y="100" fill="rgba(245,247,250,0.58)" font-family="JetBrains Mono, monospace" font-size="14">CL +0.12</text>
+    <text x="948" y="157" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">LCL −77.0</text>
+
+    <polyline fill="none" stroke="rgba(245,247,250,0.5)" stroke-width="2" stroke-linejoin="round"
+      points="0,101 44,86 84,115 128,89 168,168 212,106 254,75 298,124 340,164 374,159 418,92 460,175 504,99 546,156 590,83 632,114 676,72 720,110 762,25 804,102 844,24 880,32 912,92 930,22" />
+
+    <circle cx="168" cy="168" r="6" fill="#4ade80" stroke="#07080a" stroke-width="2" />
+    <circle cx="340" cy="164" r="6" fill="#4ade80" stroke="#07080a" stroke-width="2" />
+    <circle cx="374" cy="159" r="6" fill="#4ade80" stroke="#07080a" stroke-width="2" />
+    <circle cx="460" cy="175" r="6" fill="#4ade80" stroke="#07080a" stroke-width="2" />
+    <circle cx="546" cy="156" r="6" fill="#4ade80" stroke="#07080a" stroke-width="2" />
+
+    <circle cx="762" cy="25" r="6" fill="#ef4444" stroke="#07080a" stroke-width="2" />
+    <circle cx="844" cy="24" r="6" fill="#ef4444" stroke="#07080a" stroke-width="2" />
+    <circle cx="880" cy="32" r="6" fill="#ef4444" stroke="#07080a" stroke-width="2" />
+    <circle cx="930" cy="22" r="6.5" fill="#ef4444" stroke="#f5f7fa" stroke-width="2" />
+  </g>
+
+  <!-- Borderless bottom KPI strip -->
+  <line x1="74" y1="484" x2="1126" y2="484" stroke="rgba(255,255,255,0.08)" />
+  <text x="74" y="530" fill="#f5f7fa" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">17,819 Rp</text>
+  <text x="290" y="530" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">+7.70 / day</text>
+  <text x="530" y="530" fill="#fca5a5" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">9 / 148 OOC</text>
+  <text x="770" y="530" fill="#86efac" font-family="JetBrains Mono, monospace" font-size="24" font-weight="600">MAPE 0.17%</text>
+  <text x="74" y="564" fill="rgba(245,247,250,0.42)" font-family="Inter, system-ui, sans-serif" font-size="14">Muhamad Fadhli Alfarizi · Rayyan Ilyas Fadani · Departemen Statistika FMIPA Universitas Padjadjaran</text>
+</svg>
